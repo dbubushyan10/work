@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Мировые военные расходы 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .chart-bar-container {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        transition: transform 0.2s ease-in-out;
+      }
+      .chart-bar-container:hover {
+        transform: translateX(5px);
+      }
+      .chart-label {
+        width: 120px;
+        flex-shrink: 0;
+        font-weight: 600;
+        padding-right: 15px;
+        text-align: right;
+      }
+      .chart-bar {
+        background-color: #3b82f6; /* blue-500 */
+        height: 35px;
+        border-radius: 0 0.5rem 0.5rem 0;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-weight: 600;
+        padding-right: 10px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: width 1.5s ease-out;
+        flex-shrink: 0; /* Prevents the bar from shrinking */
+      }
+      .bar-germany {
+        background-color: #f59e0b;
+      } /* amber-500 */
+      .bar-ukraine {
+        background-color: #ef4444;
+      } /* red-500 */
+      .bar-russia {
+        background-color: #8b5cf6;
+      } /* violet-500 */
+      .bar-israel {
+        background-color: #10b981;
+      } /* emerald-500 */
+
+      .fact-card {
+        background-color: #f9fafb; /* gray-50 */
+        border-left: 4px solid #3b82f6; /* blue-500 */
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1),
+          0 1px 2px -1px rgb(0 0 0 / 0.1);
+        transition: all 0.3s;
+      }
+      .fact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+      <!-- Заголовок -->
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-900">
+          Мировые военные расходы в 2024 году
+        </h1>
+        <p class="text-lg text-gray-600 mt-2">
+          Выполнили студенты группы ПМ23-4 Бубушян Д. и Прудиев А.
+        </p>
+      </header>
+
+      <!-- Главная карточка с общими данными -->
+      <div class="bg-white rounded-xl shadow-lg p-6 mb-12 text-center">
+        <h2 class="text-2xl font-semibold text-gray-700">
+          Общий объем достиг рекордного уровня
+        </h2>
+        <div class="flex items-center justify-center space-x-4">
+          <p class="text-6xl font-bold text-blue-600 my-4">$2,72 трлн</p>
+          <div>
+            <p class="text-xl text-red-500 font-semibold text-left">
+              +9,4% с 2023 г.
+            </p>
+            <p class="text-gray-500 mt-1 text-left">Рост 10-й год подряд</p>
+          </div>
+        </div>
+        <p class="text-gray-600 mt-2">
+          Это самый резкий годовой рост со времен окончания холодной войны.
+        </p>
+      </div>
+
+      <!-- Основной контент: диаграмма и ключевые факты -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Левая колонка - Диаграмма -->
+        <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6">
+          <h2 class="text-2xl font-semibold mb-6 text-center">
+            Топ-15 стран по военным расходам (млрд $)
+          </h2>
+          <div
+            id="chart-container"
+            class="space-y-3"
+          >
+            <!-- Данные будут вставлены сюда с помощью JS -->
+          </div>
+        </div>
+
+        <!-- Правая колонка - Ключевые факты -->
+        <div class="space-y-6">
+          <h2 class="text-2xl font-semibold text-center lg:text-left">
+            Ключевые факты и тенденции
+          </h2>
+
+          <div class="fact-card">
+            <h3 class="text-lg font-bold mb-1">Доля лидеров</h3>
+            <p>
+              На 5 стран с самыми большими расходами (США, Китай, Россия,
+              Германия, Индия) приходится 60% от общемирового объема.
+            </p>
+          </div>
+
+          <div class="fact-card">
+            <h3 class="text-lg font-bold mb-1">Расходы НАТО</h3>
+            <p>
+              Суммарные расходы 32 стран-членов НАТО составили $1,5 трлн, или
+              55% от мировых. 18 из них достигли цели в 2% ВВП.
+            </p>
+          </div>
+
+          <div
+            class="fact-card"
+            style="border-color: #f59e0b"
+          >
+            <h3 class="text-lg font-bold mb-1">Рост в Европе</h3>
+            <p>
+              Германия поднялась на 4-е место в мире (с 7-го), увеличив расходы
+              на 28%. Значительный рост также показали Польша (+31%) и
+              Нидерланды (+35%).
+            </p>
+          </div>
+
+          <div
+            class="fact-card"
+            style="border-color: #ef4444"
+          >
+            <h3 class="text-lg font-bold mb-1">Украина: 34% ВВП</h3>
+            <p>
+              Военные расходы Украины составили 34% от ее валового внутреннего
+              продукта, что является одним из самых высоких показателей в мире.
+            </p>
+          </div>
+
+          <div
+            class="fact-card"
+            style="border-color: #8b5cf6"
+          >
+            <h3 class="text-lg font-bold mb-1">Лидеры роста</h3>
+            <p>
+              Наибольший процентный рост расходов в 2024 году продемонстрировали
+              Израиль (+65%) и Россия (+38%).
+            </p>
+          </div>
+
+          <div
+            class="fact-card"
+            style="border-color: #10b981"
+          >
+            <h3 class="text-lg font-bold mb-1">Ближний Восток и Азия</h3>
+            <p>
+              Саудовская Аравия остается лидером по расходам на Ближнем Востоке.
+              Япония показала рекордный рост расходов с 1952 года (+21%).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Таблица с подробными данными -->
+      <div class="mt-12 bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-center">
+          Подробная статистика по странам (Топ-15)
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-gray-50 border-b-2 border-gray-200">
+              <tr>
+                <th class="p-3 text-sm font-semibold tracking-wide">Место</th>
+                <th class="p-3 text-sm font-semibold tracking-wide">Страна</th>
+                <th class="p-3 text-sm font-semibold tracking-wide text-right">
+                  Расходы (млрд $)
+                </th>
+                <th class="p-3 text-sm font-semibold tracking-wide text-right">
+                  % от ВВП
+                </th>
+                <th class="p-3 text-sm font-semibold tracking-wide text-right">
+                  Доля в мире (%)
+                </th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Данные будут вставлены сюда с помощью JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Подвал -->
+      <footer class="text-center mt-12 text-gray-500">
+        <p>Является частной собственность студентов группы ПМ23-4</p>
+      </footer>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const countriesData = [
+          {
+            rank: 1,
+            name: "США",
+            spending: 997,
+            gdp_percent: 3.4,
+            world_share: 37,
+            colorClass: "",
+          },
+          {
+            rank: 2,
+            name: "Китай",
+            spending: 314,
+            gdp_percent: 1.7,
+            world_share: 12,
+            colorClass: "",
+          },
+          {
+            rank: 3,
+            name: "Россия",
+            spending: 149,
+            gdp_percent: 7.1,
+            world_share: 5.5,
+            colorClass: "bar-russia",
+          },
+          {
+            rank: 4,
+            name: "Германия",
+            spending: 88.5,
+            gdp_percent: 1.9,
+            world_share: 3.3,
+            colorClass: "bar-germany",
+          },
+          {
+            rank: 5,
+            name: "Индия",
+            spending: 86.1,
+            gdp_percent: 2.3,
+            world_share: 3.2,
+            colorClass: "",
+          },
+          {
+            rank: 6,
+            name: "Британия",
+            spending: 81.8,
+            gdp_percent: 2.3,
+            world_share: 3.0,
+            colorClass: "",
+          },
+          {
+            rank: 7,
+            name: "Сауд. Аравия",
+            spending: 80.3,
+            gdp_percent: 7.3,
+            world_share: 3.0,
+            colorClass: "",
+          },
+          {
+            rank: 8,
+            name: "Украина",
+            spending: 64.7,
+            gdp_percent: 34,
+            world_share: 2.4,
+            colorClass: "bar-ukraine",
+          },
+          {
+            rank: 9,
+            name: "Франция",
+            spending: 64.7,
+            gdp_percent: 2.1,
+            world_share: 2.4,
+            colorClass: "",
+          },
+          {
+            rank: 10,
+            name: "Япония",
+            spending: 55.3,
+            gdp_percent: 1.4,
+            world_share: 2.0,
+            colorClass: "",
+          },
+          {
+            rank: 11,
+            name: "Южная Корея",
+            spending: 47.6,
+            gdp_percent: 2.6,
+            world_share: 1.8,
+            colorClass: "",
+          },
+          {
+            rank: 12,
+            name: "Израиль",
+            spending: 46.5,
+            gdp_percent: 8.8,
+            world_share: 1.7,
+            colorClass: "bar-israel",
+          },
+          {
+            rank: 13,
+            name: "Польша",
+            spending: 38.0,
+            gdp_percent: 4.2,
+            world_share: 1.4,
+            colorClass: "",
+          },
+          {
+            rank: 14,
+            name: "Италия",
+            spending: 38.0,
+            gdp_percent: 1.6,
+            world_share: 1.4,
+            colorClass: "",
+          },
+          {
+            rank: 15,
+            name: "Австралия",
+            spending: 33.8,
+            gdp_percent: 1.9,
+            world_share: 1.2,
+            colorClass: "",
+          },
+        ]
+
+        const chartContainer = document.getElementById("chart-container")
+        const tableBody = document.getElementById("table-body")
+        const maxSpending = countriesData[0].spending
+
+        countriesData.forEach((country) => {
+          const barWidth = (country.spending / maxSpending) * 100
+
+          // ---ЛОГИКА ИСПРАВЛЕНИЯ---
+          const valueText = `$${country.spending} млрд`
+          const textThreshold = 15 // % ширины, ниже которого текст выносится наружу
+
+          let barContent = ""
+          let outsideText = ""
+
+          if (barWidth < textThreshold) {
+            outsideText = `<span class="ml-2 text-sm font-semibold text-gray-700 whitespace-nowrap">${valueText}</span>`
+          } else {
+            barContent = valueText
+          }
+          // ---КОНЕЦ ИСПРАВЛЕНИЯ---
+
+          // Заполнение диаграммы
+          const barElement = document.createElement("div")
+          barElement.className = "chart-bar-container"
+          barElement.innerHTML = `
+                    <div class="chart-label text-gray-600 text-sm md:text-base">${country.name}</div>
+                    <div class="flex items-center w-full">
+                        <div class="chart-bar ${country.colorClass}" style="width: 0%;" data-width="${barWidth}">
+                            ${barContent}
+                        </div>
+                        ${outsideText}
+                    </div>
+                `
+          chartContainer.appendChild(barElement)
+
+          // Заполнение таблицы
+          const tableRow = document.createElement("tr")
+          tableRow.className = "border-b border-gray-200 hover:bg-gray-50"
+          tableRow.innerHTML = `
+                    <td class="p-3"><span class="font-bold text-lg">${
+                      country.rank
+                    }</span></td>
+                    <td class="p-3 font-semibold">${country.name}</td>
+                    <td class="p-3 text-right">${country.spending.toLocaleString(
+                      "ru-RU"
+                    )}</td>
+                    <td class="p-3 text-right">${country.gdp_percent}%</td>
+                    <td class="p-3 text-right">${country.world_share}%</td>
+                `
+          tableBody.appendChild(tableRow)
+        })
+
+        // Анимация при загрузке
+        setTimeout(() => {
+          document.querySelectorAll(".chart-bar").forEach((bar) => {
+            bar.style.width = `${bar.dataset.width}%`
+          })
+        }, 100)
+      })
+    </script>
+  </body>
+</html>
